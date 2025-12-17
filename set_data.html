@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set LocalStorage Data</title>
+</head>
+<body>
+    <script>
+        const data = {
+            estadoNome: 'São Paulo',
+            saldoInicial: 10000.00,
+            saldoFinal: 12450.89,
+            dataSaldoInicial: '2025-01-01',
+            dataSaldoFinal: '2025-04-30',
+            renovacoes: [
+                { nome: 'Salário', valor: 5100.00, data: '2025-04-01' }
+            ],
+            novos: [],
+            entradas: [
+                { nome: 'Entrada Diversa', valor: 220.50, data: '2025-04-15' }
+            ],
+            saidas: [
+                { nome: 'Mercado', valor: 910.61, data: '2025-04-05' },
+                { nome: 'Aluguel', valor: 1500.00, data: '2025-04-10' },
+                { nome: 'Conta de Luz', valor: 1460.00, data: '2025-04-20' }
+            ]
+        };
+
+        localStorage.setItem('conciliacao_espartano2', JSON.stringify(data));
+        
+        // Redirecionar para fluxo.html após definir os dados
+        window.location.href = 'fluxo.html';
+    </script>
+    <h1>Dados de teste definidos. Redirecionando...</h1>
+</body>
+</html>

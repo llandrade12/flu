@@ -1,0 +1,283 @@
+:root {
+  --bg: #0d1117; /* Fundo principal escuro */
+  --card-bg: #161b22; /* Fundo dos cards (mais escuro que o fundo) */
+  --text: #e6eef8; /* Texto principal claro */
+  --muted: #8b949e; /* Texto secundário/muted */
+  --accent: #0ea5a4; /* Cor de destaque */
+  --primary: #1e3a8a; /* Cor primária */
+  --danger: #ef4444; /* Vermelho */
+  --success: #10b981; /* Verde */
+  --info: #3b82f6; /* Azul para info */
+  --border-color: rgba(255, 255, 255, 0.06); /* Borda sutil */
+  --shadow-sm: 0 6px 18px rgba(2, 6, 23, 0.6);
+  --shadow-md: 0 8px 30px rgba(2, 6, 23, 0.45);
+  --shadow-lg: 0 10px 30px rgba(2, 6, 23, 0.7);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-theme {
+  --bg: #f9fafb;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #0d9488;
+  --primary: #3b82f6;
+  --danger: #dc2626;
+  --success: #10b981;
+  --info: #2563eb;
+  --border-color: #e5e7eb;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset e Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 18px;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 1400px; /* Aumentado para melhor visualização do dashboard */
+  margin: 12px auto;
+  background: var(--bg); /* O wrap usa a cor de fundo, não a cor do card */
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: var(--card-bg); /* Header usa a cor do card */
+  border-bottom: 1px solid var(--border-color);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 6px 20px rgba(14, 165, 164, 0.12);
+  font-size: 1.2rem;
+}
+
+h1 {
+  font-size: 1.5rem; /* Aumentado */
+  margin: 0;
+  color: var(--text);
+  letter-spacing: 0.4px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-actions button {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.header-actions button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Main Content */
+main {
+  padding: 22px;
+}
+
+/* Estilos de Botões de Exportação (Mantidos e Ajustados) */
+.exportacao-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.btn-export {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-export:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-export.pdf {
+  background: #d32f2f;
+}
+
+.btn-export.pdf:hover {
+  background: #b71c1c;
+}
+
+.btn-export.jpg {
+  background: #ff9800;
+}
+
+.btn-export.jpg:hover {
+  background: #f57c00;
+}
+
+.btn-export.excel {
+  background: #4caf50;
+}
+
+.btn-export.excel:hover {
+  background: #388e3c;
+}
+
+/* Estilos de Tabela (Ajustados para o novo design) */
+.transaction-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.transaction-table th, .transaction-table td {
+  padding: 12px 15px;
+  border: none;
+  background: var(--card-bg);
+  font-size: 0.9rem;
+}
+
+.transaction-table thead th {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+}
+
+.transaction-table tbody tr {
+  background: rgba(255, 255, 255, 0.02); /* Fundo sutil para linhas */
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.transaction-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.transaction-table td:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.transaction-table td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.transaction-table td:nth-child(2) {
+  color: var(--muted);
+}
+
+/* Estilos de Gráfico (Ajustados para o novo tema) */
+.chart-container {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+}
+
+/* Estilos para o Chart.js no tema escuro */
+.light-theme #lineChart, .light-theme #pieChart {
+  /* Não é necessário, o Chart.js lida com isso via JS */
+}
+
+/* Estilos de Responsividade */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bottom-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header-actions {
+    margin-top: 10px;
+  }
+}

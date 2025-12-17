@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resumo Financeiro - ESPARTANO">
+  <title>Resumo Financeiro - ESPARTANO</title>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- Chart.js para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  <!-- jsPDF e html2canvas para exportação (mantido, mas pode ser ajustado) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="fluxo.css">
+  <style>
+    /* Estilos específicos para o novo dashboard */
+    
+    /* Layout Principal do Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 colunas para os cards */
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Card de Métrica */
+    .metric-card {
+      background: var(--card-bg); /* Usar a variável do tema */
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .metric-card-title {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .metric-card-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+
+    .metric-card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Gráfico de Linha */
+    .line-chart-container {
+      grid-column: 1 / -1; /* Ocupa todas as 4 colunas */
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .line-chart-container h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+
+    /* Seção Inferior (Gráfico de Pizza e Tabela) */
+    .bottom-section {
+      display: grid;
+      grid-template-columns: 1fr 2fr; /* Gráfico de Pizza (1) e Tabela (2) */
+      gap: 20px;
+      grid-column: 1 / -1;
+    }
+
+    .pie-chart-card, .table-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+    }
+
+    .pie-chart-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-chart-card h3, .table-card h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+
+    /* Tabela de Transações */
+    .transaction-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px; /* Espaçamento entre as linhas */
+    }
+
+    .transaction-table th, .transaction-table td {
+      padding: 12px 15px;
+      border: none;
+      background: var(--card-bg);
+      font-size: 0.9rem;
+    }
+
+    .transaction-table thead th {
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+    }
+
+    .transaction-table tbody tr {
+      background: var(--card-bg);
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .transaction-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .transaction-table td:first-child {
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+    }
+
+    .transaction-table td:last-child {
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .transaction-table td:nth-child(2) {
+      color: var(--muted);
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em tablets */
+      }
+      .bottom-section {
+        grid-template-columns: 1fr; /* 1 coluna em tablets */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr; /* 1 coluna em celulares */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+   
+    <header class="app-header">
+      <div class="title">
+        <div class="logo">ES</div>
+        <div>
+          <h1>Resumo Financeiro</h1>
+          <div class="subtitle">Análise de Fluxo de Caixa</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button title="Voltar para Conciliação" onclick="window.location.href='index.html'">
+          <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+        <button title="Alternar Tema" onclick="alternarTema()" id="themeToggle">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="dashboard-grid">
+        <!-- Card 1: Saldo Total -->
+        <div class="metric-card">
+          <div class="metric-card-title">Saldo Total</div>
+          <div class="metric-card-value" id="saldoTotalValue">R$ 0,00</div>
+          <div class="metric-card-subtitle">Disponível para uso</div>
+        </div>
+
+        <!-- Card 2: Entradas -->
+        <div class="metric-card">
+          <div class="metric-card-title">Entradas</div>
+          <div class="metric-card-value" id="entradasValue">R$ 0,00</div>
+          <div class="metric-card-subtitle">Este mês</div>
+        </div>
+
+        <!-- Card 3: Saídas -->
+        <div class="metric-card">
+          <div class="metric-card-title">Saídas</div>
+          <div class="metric-card-value" id="saidasValue">R$ 0,00</div>
+          <div class="metric-card-subtitle">Este mês</div>
+        </div>
+
+        <!-- Card 4: Previsão -->
+        <div class="metric-card">
+          <div class="metric-card-title">Previsão</div>
+          <div class="metric-card-value" id="previsaoValue">R$ 8.500,00</div> <!-- Valor Fixo/Placeholder -->
+          <div class="metric-card-subtitle">Próximos 30 dias</div>
+        </div>
+
+        <!-- Gráfico de Linha -->
+        <div class="line-chart-container">
+          <h3><i class="fa-solid fa-chart-line"></i> Fluxo Mensal</h3>
+          <div style="position: relative; height: 300px;">
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Seção Inferior -->
+        <div class="bottom-section">
+          <!-- Gráfico de Pizza -->
+          <div class="pie-chart-card">
+            <h3><i class="fa-solid fa-chart-pie"></i> Distribuição</h3>
+            <div style="position: relative; width: 200px; height: 200px;">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Tabela de Transações -->
+          <div class="table-card">
+            <h3><i class="fa-solid fa-table"></i> Detalhes das Transações</h3>
+            <div style="max-height: 300px; overflow-y: auto;">
+              <table class="transaction-table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                  <!-- Linhas de transação serão inseridas aqui pelo JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões de Exportação (Mantidos) -->
+      <div class="exportacao-buttons" style="margin-top: 20px;">
+        <button class="btn-export pdf" onclick="exportarPDF()">
+          <i class="fa-solid fa-file-pdf"></i> Exportar PDF
+        </button>
+        <button class="btn-export jpg" onclick="exportarJPG()">
+          <i class="fa-solid fa-image"></i> Exportar JPG
+        </button>
+        <button class="btn-export excel" onclick="exportarExcel()">
+          <i class="fa-solid fa-file-excel"></i> Exportar Excel
+        </button>
+      </div>
+
+    </main>
+
+  <!-- Scripts -->
+  <script src="theme.js"></script>
+  <script src="fluxo-script.js"></script>
+  </div>
+
+</body>
+</html>
